@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Indian Spy Sohail Khan — Python Developer and Bano Qabil CIT Course student.">
+  <title>Indian Spy Sohail Khan | Python Developer</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --text: #eef3ff;
+      --muted: #a8b4cc; --accent: #65e6c4; --blue: #83a8ff;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 85% 8%, rgba(76,111,210,.2), transparent 28rem), var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(11,16,32,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 850; letter-spacing: -.04em; }
+    .logo span, h1 span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { min-height: 630px; display: grid; grid-template-columns: 1.3fr .8fr; align-items: center; gap: 55px; padding: 85px 0; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .1em; font-weight: 750; font-size: .82rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -.06em; margin: 18px 0; }
+    .hero-copy { color: var(--muted); max-width: 610px; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 19px; border-radius: 9px; font-weight: 750; transition: transform .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .primary { background: var(--accent); color: #07131a; }
+    .secondary { border: 1px solid var(--line); }
+    .profile { padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(101,230,196,.12), rgba(131,168,255,.09)), var(--panel); box-shadow: 0 25px 70px rgba(0,0,0,.24); }
+    .avatar { width: 92px; height: 92px; border-radius: 22px; display: grid; place-items: center; color: #07131a; background: linear-gradient(135deg, var(--accent), var(--blue)); font-size: 1.9rem; font-weight: 900; margin-bottom: 22px; }
+    .profile h2 { font-size: 1.35rem; }
+    .muted { color: var(--muted); }
+    .status { margin-top: 22px; color: var(--accent); font-size: .9rem; }
+    .status::before { content: "●"; margin-right: 8px; }
+    section { padding: 78px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; margin-top: 7px; }
+    .section-head p { color: var(--muted); max-width: 650px; margin-top: 7px; }
+    .grid-two { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .panel, .skill, .project { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 25px; }
+    .panel p, .project p { color: var(--muted); }
+    .facts { display: grid; gap: 13px; }
+    .fact { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact span { color: var(--muted); }
+    .fact strong { text-align: right; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { font-weight: 750; }
+    .skill small { display: block; color: var(--muted); font-weight: 400; margin-top: 5px; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .tag { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .project h3 { margin: 9px 0; font-size: 1.25rem; }
+    .project .hint { margin-top: 15px; color: #d5def0; font-size: .88rem; }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(120deg, rgba(101,230,196,.12), rgba(131,168,255,.12)), var(--panel); }
+    .contact p { color: var(--muted); margin-top: 5px; }
+    footer { text-align: center; padding: 25px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero, .grid-two, .projects { grid-template-columns: 1fr; }
+      .hero { min-height: auto; gap: 32px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 450px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 13px 0; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 10px; font-size: .82rem; }
+      .panel, .project { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">SOHAIL<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Python Developer · CIT Student</div>
+        <h1>Hello, I'm<br><span>Indian Spy Sohail Khan.</span></h1>
+        <p class="hero-copy">I'm a Python developer and a student of the Bano Qabil CIT Course. I enjoy exploring technology, learning programming, and creating useful projects with code.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View my projects</a>
+          <a class="btn secondary" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <aside class="profile" aria-label="Profile summary">
+        <div class="avatar">SK</div>
+        <h2>Indian Spy Sohail Khan</h2>
+        <p class="muted">Python Developer</p>
+        <p class="muted">Student · Bano Qabil CIT Course</p>
+        <div class="status">Learning · Building · Improving</div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">About me</div>
+          <h2>Curious mind. Python enthusiast.</h2>
+          <p>I'm growing my skills through consistent learning, hands-on practice, and creative problem-solving.</p>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <p>My current focus is Python development and building a strong foundation in computer and information technology through the Bano Qabil CIT Course. I enjoy learning new concepts, experimenting with code, and turning ideas into practical projects. My goal is to keep improving as a developer and take on new challenges.</p>
+          </div>
+          <div class="panel facts">
+            <div class="fact"><span>Name</span><strong>Sohail Khan</strong></div>
+            <div class="fact"><span>Display name</span><strong>Indian Spy Sohail Khan</strong></div>
+            <div class="fact"><span>Role</span><strong>Python Developer</strong></div>
+            <div class="fact"><span>Course</span><strong>Bano Qabil CIT</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">My toolkit</div>
+          <h2>Skills & interests</h2>
+          <p>Technologies and abilities I'm learning and developing.</p>
+        </div>
+        <div class="skills">
+          <div class="skill">Python<small>Programming</small></div>
+          <div class="skill">HTML5<small>Web structure</small></div>
+          <div class="skill">CSS3<small>Web styling</small></div>
+          <div class="skill">Problem Solving<small>Logical thinking</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">My work</div>
+          <h2>Projects showcase</h2>
+          <p>Starter project cards — replace these descriptions with your completed projects and links.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="tag">Python · Project 01</div>
+            <h3>Python Practice Programs</h3>
+            <p>A collection of beginner-friendly Python exercises and small programs built while learning programming fundamentals.</p>
+            <div class="hint">Add your GitHub repository link here.</div>
+          </article>
+          <article class="project">
+            <div class="tag">Web Development · Project 02</div>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive website that introduces my background, skills, learning journey, and interest in development.</p>
+            <div class="hint">This portfolio is your starting point.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's connect and create.</h2>
+            <p>Have an idea, learning opportunity, or project? I'd be glad to hear from you.</p>
+          </div>
+          <!-- Replace this placeholder with your actual email address. -->
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Indian Spy Sohail Khan. Built with curiosity and code.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
